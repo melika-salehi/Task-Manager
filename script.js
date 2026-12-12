@@ -4,6 +4,8 @@ const list = document.getElementById("task-list");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const taskCount =document.getElementById("task-count");
 const prioritySelect = document.getElementById("priority-select");
+const searchInput = document.getElementById("search-input");
+let searchQuery = "";
 let currentFilter = "all";
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -16,9 +18,12 @@ function renderTasks() {
     list.innerHTML = "";
 
     const visibleTasks = tasks.filter((task) => {
-        if (currentFilter === "active") return !task.completed;
-        if (currentFilter === "completed") return task.completed;
-        return true;
+        const matchesFilter =
+            currentFilter === "all" ||
+        (currentFilter === "active" && !task.completed)||
+        (currentFilter === "completed" && task.completed);
+        const matchesSearch = task.text.toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
     });
 
     visibleTasks.forEach((task) => {
@@ -90,4 +95,8 @@ filterButtons.forEach((btn) =>{
     });
 });
 
+searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    renderTasks();
+});
 renderTasks();
