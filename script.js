@@ -3,6 +3,7 @@ const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const taskCount =document.getElementById("task-count");
+const prioritySelect = document.getElementById("priority-select");
 let currentFilter = "all";
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -32,12 +33,16 @@ function renderTasks() {
         const span = document.createElement("span");
         span.textContent = task.text;
 
+        const badge = document.createElement("span");
+        badge.textContent = task.priority || "medium";
+        badge.className = `badge badge-${task.priority || "medium"}`;
+
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         deleteBtn.className = "delete-btn";
         deleteBtn.addEventListener("click", () => deleteTask(task.id));
 
-        li.append(checkbox, span, deleteBtn);
+        li.append(checkbox, span, badge, deleteBtn);
         list.appendChild(li);
     });
 
@@ -45,8 +50,8 @@ function renderTasks() {
     taskCount.textContent = `${remaining} task${remaining === 1 ? "" : "s"} left`;
 }
 
-function addTask(text) {
-    tasks.push({ id: Date.now(), text: text, completed: false });
+function addTask(text, priority) {
+    tasks.push({ id: Date.now(), text: text, completed: false, priority: priority });
     saveTasks();
     renderTasks();
 }
@@ -71,7 +76,7 @@ form.addEventListener("submit", (event) => {
     const text = input.value.trim();
     if (text === "") return;
 
-    addTask(text);
+    addTask(text, prioritySelect.value);
     input.value = "";
     input.focus();
 });
