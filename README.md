@@ -25,5 +25,5 @@ A responsive task manager app built with vanilla HTML, CSS and JavaScript. Tasks
 ## Run Locally
 
 ```bash
-git clone https://github.com/melika-salehi/task-manager.git
-cd task-manager
+git clone https://github.com/melika-salehi/Task-Manager.git
+cd Task-Manager
