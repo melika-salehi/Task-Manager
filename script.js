@@ -99,4 +99,18 @@ searchInput.addEventListener("input", () => {
     searchQuery = searchInput.value.trim().toLowerCase();
     renderTasks();
 });
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
+    localStorage.setItem("theme", theme);
+}
+
+applyTheme(localStorage.getItem("theme") || "light");
+
+themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+});
 renderTasks();
