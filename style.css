@@ -1,3 +1,27 @@
+:root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --divider: #e5e7eb;
+    --chip: #e5e7eb;
+    --chip-hover: #d1d5db;
+    --chip-text: #374151;
+}
+
+[data-theme="dark"] {
+    --bg: #111827;
+    --surface: #1f2937;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    --border: #374151;
+    --divider: #374151;
+    --chip: #374151;
+    --chip-hover: #4b5563;
+    --chip-text: #e5e7eb;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,8 +30,8 @@
 
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #f4f5f7;
-    color: #1f2937;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -15,7 +39,7 @@ body {
 }
 
 .container {
-    background: #ffffff;
+    background: var(--surface);
     width: 100%;
     max-width: 520px;
     padding: 2rem;
@@ -37,7 +61,7 @@ h1 {
 #task-input {
     flex: 1;
     padding: 0.75rem 1rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 1rem;
 }
@@ -60,6 +84,7 @@ button {
 button:hover {
     background: #4338ca;
 }
+
 #task-list {
     list-style: none;
 }
@@ -69,7 +94,7 @@ button:hover {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--divider);
 }
 
 #task-list li span {
@@ -79,7 +104,7 @@ button:hover {
 
 #task-list li.completed span {
     text-decoration: line-through;
-    color: #9ca3af;
+    color: var(--muted);
 }
 
 .delete-btn {
@@ -91,6 +116,7 @@ button:hover {
 .delete-btn:hover {
     background: #dc2626;
 }
+
 .filters {
     display: flex;
     gap: 0.5rem;
@@ -100,13 +126,13 @@ button:hover {
 .filter-btn {
     flex: 1;
     padding: 0.5rem;
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--chip);
+    color: var(--chip-text);
     font-size: 0.875rem;
 }
 
 .filter-btn:hover {
-    background: #d1d5db;
+    background: var(--chip-hover);
 }
 
 .filter-btn.active {
@@ -118,14 +144,14 @@ button:hover {
     margin-top: 1rem;
     text-align: center;
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--muted);
 }
+
 #priority-select {
     padding: 0.75rem 0.5rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 1rem;
-    background: #ffffff;
 }
 
 .badge {
@@ -151,11 +177,12 @@ button:hover {
     background: #fee2e2;
     color: #991b1b;
 }
+
 #search-input {
     width: 100%;
     padding: 0.75rem 1rem;
     margin-bottom: 1rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 1rem;
 }
@@ -163,4 +190,19 @@ button:hover {
 #search-input:focus {
     outline: none;
     border-color: #4f46e5;
+}
+
+#task-input,
+#priority-select,
+#search-input {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
 }
