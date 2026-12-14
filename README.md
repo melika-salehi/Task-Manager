@@ -4,7 +4,11 @@ A responsive task manager app built with vanilla HTML, CSS and JavaScript. Tasks
 
 **[Live Demo](https://melika-salehi.github.io/Task-Manager/)**
 
-![Task Manager preview](screenshots/preview.png)
+## Preview
+
+| Light                                        | Dark                                       |
+|----------------------------------------------|--------------------------------------------|
+| ![Light mode](screenshots/preview-light.png) | ![Dark mode](screenshots/preview-dark.png) |
 
 ## Features
 
