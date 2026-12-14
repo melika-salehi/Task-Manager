@@ -2,7 +2,7 @@
 
 A responsive task manager app built with vanilla HTML, CSS and JavaScript. Tasks are saved in the browser, so they stay after a refresh.
 
-**[Live Demo](https://YOUR-USERNAME.github.io/Task-Manager/)**
+**[Live Demo](https://melika-salehi.github.io/Task-Manager/)**
 
 ![Task Manager preview](screenshots/preview.png.png)
 
